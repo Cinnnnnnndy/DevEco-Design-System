@@ -187,6 +187,23 @@ for (const file of targetHtmlFiles) {
   if (navLabelInItemRe.test(noPre) || /<(button|a)[^>]*class="[^"]*\bde-nav__label\b/i.test(noPre)) {
     errors.push(`[${rel}] .de-nav__label 仅用于侧栏分组标题（如 Today / 2026/8/30），禁止用于或嵌套在可点击会话条目内（条目请用 .de-nav__item + .de-nav__text）`);
   }
+
+  // 15. Semantic icon placement guardrails (prevent icon misuse like home-icon on MCP/patch, sa-grad on file chips, add-icon on Copy)
+  const itemBlockRe = /<(button|a|span|div)[^>]*>(?:(?!<\/\1>)[\s\S]){0,400}?sprite\.svg#([^"'<\s]+)(?:(?!<\/\1>)[\s\S]){0,240}?<\/\1>/gi;
+  while ((m = itemBlockRe.exec(noPre)) !== null) {
+    const snippet = m[0];
+    const iconId = m[2];
+    const plain = snippet.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    if (/^sa-grad-[1-8]$/.test(iconId) && /\.(md|ts|tsx|js|jsx|json|ets|css|html|png|webp)\b/i.test(plain)) {
+      errors.push(`[${rel}] Subagent 专属图标 #${iconId} 严禁用于文件芯片 (${plain.slice(0, 40)})，请改用 icons/semantic-map.json 中的文件类型图标`);
+    }
+    if (iconId === "nu-nodes-homefolder" && /(mcp|skill|插件|补丁|patch)/i.test(plain)) {
+      errors.push(`[${rel}] 房子图标 #${iconId} 严禁用于「${plain.slice(0, 30)}」，请改用 #hm-ic-ide-skill / #nu-nodes-plugin / #nu-vcs-patch`);
+    }
+    if (/(?:^|-)add$|plus/i.test(iconId) && /^(复制|copy)$/i.test(plain)) {
+      errors.push(`[${rel}] 复制按钮严禁使用新增图标 #${iconId}，请改用 #hm-ic-ide-copy 或 #nu-general-copy`);
+    }
+  }
 }
 
 // 12. Also audit tokens/components.css for inline-grid missing line-height & .de-svg-icon breaking color inheritance

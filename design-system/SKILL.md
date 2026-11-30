@@ -254,3 +254,28 @@ node design-system/scripts/verify-fidelity.js <你的页面路径.html>
 5. **Session 唯一性与筛选器**：全列表仅允许存在 **1 个**未开始的空对话且永远置顶；类型筛选器支持 `全部 / 待办 / 运行中 / 已完成`（筛选态隐藏按天时间印记）；卡片悬浮外露「停止生成」，`...` 菜单收「重命名 / 取消收藏 / 归档 / 停止并删除」。
 6. **模型下拉、提示词库、迁移与登录空态**：模型下拉分「搜索(吸顶) / 列表(最多 5 条滚动) / 添加(吸顶)」，收藏模型后收藏在上；提示词库最多收藏 **3 个**（满额置灰提示）；未登录时 AI 设置子项可点但仅显登录链接；首次登录需勾选隐私条款，930 集成版安装结果弹窗 **5s 自动消失**；AI 卡片响应式最小宽：单行 `1062px` / 双行 `564px` / 三行 `496px`。
 7. **Subagent 渐变形象规范（`方案一：渐变风格 1–8`）**：优先采用立体渐变几何形象（`.de-subagent-avatar` / `#sa-grad-1..8`，浅/深双底自适应），按角色固定映射：01 琥珀三瓣（协调）、02 粉红星芒（设计/视觉）、03 青绿三角（检索）、04 蓝紫倒三角（架构）、05 珊瑚 S 曲线（构建）、06 翠绿四叶环（测试）、07 天蓝四角星（审阅）、08 紫罗兰光束（调优），替代无辨识度的纯色圆点。
+
+
+---
+
+## 十一、图标槽位映射与防错红线（`icons/semantic-map.json` · MUST FOLLOW）
+
+还原 DevEco IDE 或 AI Agent 界面时，**严禁按英文词根在 1007 个 `manifest.json` 原始 ID 中盲猜**。必须优先查 [`design-system/icons/semantic-map.json`](icons/semantic-map.json) 或下表按 **UI 槽位** 精准取用：
+
+| 槽位分组 | UI 位置 / 语义 | 鸿蒙原生 (`harmony`) | PC / Mac (`pc-mac`) | 禁止误用提示 |
+| :--- | :--- | :--- | :--- | :--- |
+| 顶栏工具 | 运行 / 调试 / 停止 | `hm-工具栏-ic-ide-play` / `hm-工具栏-ic-ide-debug` / `hm-工具栏-stop` | `nu-general-actions-playback` / `nu-toolwindow-debug` / `nu-run-stop` | 勿用普通箭头替代 Run |
+| 顶栏工具 | 构建 / 搜索 / 设置 / 分支 | `hm-工具栏-ic-ide-build` / `hm-工具栏-ic-ide-search` / `hm-工具栏-ic-ide-set` / `hm-工具栏-ic-ide-git` | `nu-toolwindow-build` / `nu-general-search` / `nu-general-settings` / `nu-vcs-branch` | 设置必用齿轮 |
+| 左侧边栏 | AI 入口 / 文件树 / Git / 终端 | `hm-工具栏-ic-ide-chat` / `hm-工具栏-ic-ide-folder` / `hm-工具栏-ic-ide-git` / `hm-工具栏-ic-ide-terminal` | `nu-general-tool-windows-aiassistanttoolwindow` / `nu-toolwindow-project` / `nu-toolwindow-vcs` / `nu-toolwindow-terminal` | 保持单栏风格一致 |
+| 左侧边栏 | Models / MCP & Skills / 历史 | `hm-ic-ide-ai填充` / `hm-ic-ide-skill` / `hm-ic-ide-history` | `nu-toolwindow-spark` / `nu-nodes-plugin` / `nu-general-history` | **严禁用 `nu-nodes-homefolder`（房子）充当 MCP/Skills** |
+| 文件类型 | `.ets` / `.md` / `.ts` / `.json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `hm-文件类型-树结构-json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `nu-filetypes-json` | **同页同后缀必须唯一，严禁用 `sa-grad-*` 充当文件图标** |
+| 代码变更 | Diff / 生成补丁 | `hm-ic-ide-diff` | `nu-vcs-diff` / `nu-vcs-patch` | **补丁按钮严禁用房子图标** |
+| 对话操作 | 复制 / 重试 / 发送 / 语音 / 新建 | `hm-ic-ide-copy` / `hm-ic-ide-refresh` / `hm-ic-ide-send` / `hm-ic-ide-mic` / `hm-ic-ide-add` | `nu-general-copy` / `nu-general-refresh` / `hm-ic-ide-send` / `hm-ic-ide-mic` / `nu-general-add` | **复制必用双纸 Copy，严禁用 `add`/`plus`** |
+| 状态与时间 | 完成 / 警告 / 失败 / 耗时 | `hm-ic-ide-ok` / `hm-ic-ide-warning` / `hm-ic-ide-fail` / `hm-调优-ic-ide-time` | `nu-general-actions-checked` / `nu-nodes-warningintroduction` / `nu-nodes-errorintroduction` / `nu-general-tool-windows-toolwindowclock` | 耗时用时钟，勿混用 Token 进度环 |
+| 多智能体 | Subagent 角色与子任务 | `sa-grad-1` ~ `sa-grad-8` | `sa-grad-1` ~ `sa-grad-8` | **严禁外溢到普通文件芯片或非 Subagent 按钮** |
+
+**图标防错 4 条硬红线（已接入 `verify-fidelity.js` 自动拦截）**：
+1. `sa-grad-1..8` 仅允许用于 Subagent 角色菜单、子任务监控卡与编排条，禁止贴在 `.md`/`.ts`/`.json` 文件芯片旁；
+2. 同一页面内相同扩展名文件（如多个 `.md` 页签）必须使用同一个图标 ID，禁止同后缀混色；
+3. `nu-nodes-homefolder`（小房子）禁止出现在 `MCP`、`Skills`、`补丁`、`Patch`、`插件` 等非首页/非用户目录按钮中；
+4. 「复制」按钮禁止使用 `add`/`plus` 类图标，必须使用 `hm-ic-ide-copy` 或 `nu-general-copy`。

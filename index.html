@@ -138,6 +138,20 @@ section.grp>p.note{margin-bottom:22px;max-width:none;width:100%}
 .icon-tile__name{font-size:11px;line-height:15px;color:var(--text-primary);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon-tile__meta{font-family:var(--font-code);font-size:9.5px;line-height:13px;color:var(--text-tertiary);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap;font-size:12px;color:var(--pg-fg2)}
+/* 按位置找图标：高频槽位速查卡 */
+.slot-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.slot-rules{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px;border-radius:10px;background:var(--pg-stage);font-size:11.5px;line-height:18px;color:var(--pg-fg2);margin-bottom:14px}
+.slot-rules code{font-size:11px;color:var(--ui-fg)}
+.slot-groups{display:flex;flex-direction:column;gap:14px}
+.slot-group__title{font-size:12px;font-weight:600;color:var(--ui-fg2);margin-bottom:8px;letter-spacing:.01em}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.slot-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--pg-stage);min-width:0}
+.slot-item__name{font-size:12px;font-weight:500;color:var(--ui-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.slot-item__pair{display:inline-flex;align-items:center;gap:4px;flex:none}
+.slot-chip{appearance:none;border:1px solid var(--pg-sep);background:var(--pg-card);color:var(--ui-fg);height:26px;padding:0 6px;border-radius:7px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font:500 10px/1 var(--font-code);transition:border-color .14s,transform .14s}
+.slot-chip:hover{border-color:var(--ui-accent);transform:translateY(-1px)}
+.slot-chip svg{width:14px;height:14px;display:block;flex:none}
+.slot-chip span{opacity:.65}
 
 /* 22 · newui-expui 6 组件结构化展示网格 */
 .expui-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;width:100%}
@@ -896,6 +910,601 @@ html,body{overflow-x:clip}
       <section class="grp" id="icons" data-domain="harmony pcmac">
         <div class="ghead"><h3>Pixso 原生图标库（SVG + Token）</h3><span class="cnt">ICONS · 995 PIXSO VECTORS</span></div>
         <p class="note">全部直接从本地 <code>icon.pix</code> 矢量 AST 无损提取（<b>零重绘</b>）：包含 <b>鸿蒙 NEXT 图标 354 个</b>（<code>NEXT图标</code> 页）与 <b>PC/Mac NewUI 核心 IDE 图标 641 个</b>（<code>Icons</code> 页）。单色与语义色已自动绑定至 <code>currentColor</code>（<code>var(--icon)</code>）与 <code>var(--color-info / success / warning / error)</code>，切换深浅主题实时联动。点击任意图标即可复制源码或雪碧图 <code>&lt;use&gt;</code> 引用。</p>
+        
+        <div class="card" style="margin-bottom:16px">
+          <div class="slot-head">
+            <div>
+              <h4 style="margin:0 0 4px">按位置找图标 · 高频 UI 槽位标准对照（42 槽位）</h4>
+              <p>还原界面时优先按位置查表（数据源 <code>icons/semantic-map.json</code>），严禁盲猜生僻 ID；点击任意芯片复制 <code>&lt;use&gt;</code> 引用。</p>
+            </div>
+            <span class="sys-badge">防错红线已接入 verify-fidelity.js</span>
+          </div>
+          <div class="slot-rules">
+            <span>① <code>sa-grad-1..8</code> 仅限 Subagent 角色/子任务，严禁贴在 <code>.md/.json</code> 文件芯片</span>
+            <span>② 同页同后缀文件统一唯一图标</span>
+            <span>③ MCP/Skills/补丁严禁用房子图标</span>
+            <span>④ 复制必用 <code>copy</code> 严禁用 <code>add</code></span>
+          </div>
+          <div class="slot-groups">
+            
+              <div class="slot-group">
+                <div class="slot-group__title">顶栏与运行工具栏</div>
+                <div class="slot-grid">
+                  
+                    <div class="slot-item" title="顶部工具栏 Run 按钮、运行配置">
+                      <div class="slot-item__name">运行 / 启动</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-play" title="鸿蒙原生：#hm-工具栏-ic-ide-play（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-play"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-actions-playback" title="PC/Mac：#nu-general-actions-playback（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-actions-playback"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="顶部工具栏 Debug 按钮、调试窗口">
+                      <div class="slot-item__name">调试</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-debug" title="鸿蒙原生：#hm-工具栏-ic-ide-debug（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-debug"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-debug" title="PC/Mac：#nu-toolwindow-debug（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-debug"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="停止运行、停止 AI 生成">
+                      <div class="slot-item__name">停止</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-stop" title="鸿蒙原生：#hm-工具栏-stop（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-stop"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-run-stop" title="PC/Mac：#nu-run-stop（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-run-stop"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="Build / Make Project / Hvigor 构建">
+                      <div class="slot-item__name">构建 / 编译</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-build" title="鸿蒙原生：#hm-工具栏-ic-ide-build（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-build"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-build" title="PC/Mac：#nu-toolwindow-build（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-build"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="ArkUI / DevEco Hot Reload">
+                      <div class="slot-item__name">热重载</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-hotreload" title="鸿蒙原生：#hm-工具栏-ic-ide-hotreload（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-hotreload"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-hotreload" title="PC/Mac：#hm-工具栏-ic-ide-hotreload（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-hotreload"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="顶部搜索、输入框搜索、代码库检索">
+                      <div class="slot-item__name">全局搜索</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-search" title="鸿蒙原生：#hm-工具栏-ic-ide-search（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-search"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-search" title="PC/Mac：#nu-general-search（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-search"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="IDE 设置、面板设置入口">
+                      <div class="slot-item__name">设置</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-set" title="鸿蒙原生：#hm-工具栏-ic-ide-set（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-set"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-settings" title="PC/Mac：#nu-general-settings（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-settings"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="顶栏/状态栏当前分支指示">
+                      <div class="slot-item__name">Git 分支</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-git" title="鸿蒙原生：#hm-工具栏-ic-ide-git（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-vcs-branch" title="PC/Mac：#nu-vcs-branch（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-vcs-branch"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <div class="slot-group">
+                <div class="slot-group__title">左侧活动栏与 DevEco Code 侧栏</div>
+                <div class="slot-grid">
+                  
+                    <div class="slot-item" title="活动栏 AI 助手入口、主对话页签">
+                      <div class="slot-item__name">DevEco Code / AI 入口</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-chat" title="鸿蒙原生：#hm-工具栏-ic-ide-chat（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-chat"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-tool-windows-aiassistanttoolwindow" title="PC/Mac：#nu-general-tool-windows-aiassistanttoolwindow（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-tool-windows-aiassistanttoolwindow"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="活动栏 Project / Explorer 面板">
+                      <div class="slot-item__name">项目文件树</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-folder" title="鸿蒙原生：#hm-工具栏-ic-ide-folder（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-folder"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-project" title="PC/Mac：#nu-toolwindow-project（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-project"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="活动栏 Git / Commit 面板">
+                      <div class="slot-item__name">版本控制 Git</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-git" title="鸿蒙原生：#hm-工具栏-ic-ide-git（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-git"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-vcs" title="PC/Mac：#nu-toolwindow-vcs（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-vcs"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="活动栏 Bookmarks">
+                      <div class="slot-item__name">书签 / 收藏</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-bookmark" title="鸿蒙原生：#hm-ic-ide-bookmark（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-bookmark"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-bookmarks" title="PC/Mac：#nu-toolwindow-bookmarks（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-bookmarks"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="底部/侧栏 Terminal 工具窗">
+                      <div class="slot-item__name">终端</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-terminal" title="鸿蒙原生：#hm-工具栏-ic-ide-terminal（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-terminal"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-terminal" title="PC/Mac：#nu-toolwindow-terminal（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-terminal"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="DevEco Code 侧栏 Models 菜单项">
+                      <div class="slot-item__name">Models 模型配置</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-ai填充" title="鸿蒙原生：#hm-ic-ide-ai填充（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-ai填充"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-toolwindow-spark" title="PC/Mac：#nu-toolwindow-spark（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-toolwindow-spark"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="MCP、Skills、插件扩展（严禁用 home 房子图标）">
+                      <div class="slot-item__name">MCP & Skills / 插件</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-skill" title="鸿蒙原生：#hm-ic-ide-skill（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-skill"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-nodes-plugin" title="PC/Mac：#nu-nodes-plugin（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-nodes-plugin"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="IDE 插件管理入口">
+                      <div class="slot-item__name">插件市场</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-工具栏-ic-ide-插件" title="鸿蒙原生：#hm-工具栏-ic-ide-插件（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-工具栏-ic-ide-插件"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-nodes-plugin" title="PC/Mac：#nu-nodes-plugin（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-nodes-plugin"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="收藏会话或分支">
+                      <div class="slot-item__name">收藏 / Favorite</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-收藏" title="鸿蒙原生：#hm-ic-ide-收藏（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-收藏"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-nodes-favorites" title="PC/Mac：#nu-nodes-favorites（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-nodes-favorites"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="历史对话、时间线回溯">
+                      <div class="slot-item__name">历史记录</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-history" title="鸿蒙原生：#hm-ic-ide-history（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-history"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-history" title="PC/Mac：#nu-general-history（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-history"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <div class="slot-group">
+                <div class="slot-group__title">文件类型与代码变更</div>
+                <div class="slot-grid">
+                  
+                    <div class="slot-item" title="鸿蒙 ArkTS 源码文件">
+                      <div class="slot-item__name">ArkTS (.ets)</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-文件类型-树结构-arkts" title="鸿蒙原生：#hm-文件类型-树结构-arkts（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-文件类型-树结构-arkts"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="hm-文件类型-树结构-arkts" title="PC/Mac：#hm-文件类型-树结构-arkts（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-文件类型-树结构-arkts"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="所有 .md 文件页签与芯片统一用此 ID，禁止混色">
+                      <div class="slot-item__name">Markdown (.md)</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-markdown" title="鸿蒙原生：#nu-filetypes-markdown（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-markdown"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-markdown" title="PC/Mac：#nu-filetypes-markdown（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-markdown"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="脚本/前端源码文件（同类统一）">
+                      <div class="slot-item__name">JS / TS (.ts/.js)</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-javascript" title="鸿蒙原生：#nu-filetypes-javascript（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-javascript"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-javascript" title="PC/Mac：#nu-filetypes-javascript（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-javascript"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="配置文件、manifest.json（严禁用 sa-grad-*）">
+                      <div class="slot-item__name">JSON (.json)</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-文件类型-树结构-json" title="鸿蒙原生：#hm-文件类型-树结构-json（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-文件类型-树结构-json"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-json" title="PC/Mac：#nu-filetypes-json（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-json"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="CSS/SCSS 样式文件">
+                      <div class="slot-item__name">样式表 (.css/.scss)</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-文件类型-树结构-css" title="鸿蒙原生：#hm-文件类型-树结构-css（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-文件类型-树结构-css"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-css" title="PC/Mac：#nu-filetypes-css（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-css"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="HTML 页面文件">
+                      <div class="slot-item__name">HTML (.html)</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-文件类型-树结构-html" title="鸿蒙原生：#hm-文件类型-树结构-html（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-文件类型-树结构-html"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-filetypes-html" title="PC/Mac：#nu-filetypes-html（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-filetypes-html"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="未指定后缀的普通文件">
+                      <div class="slot-item__name">通用文件</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-file" title="鸿蒙原生：#hm-ic-ide-file（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-file"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-actions-addfile" title="PC/Mac：#nu-general-actions-addfile（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-actions-addfile"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="变更文件对比、代码 Diff 卡片">
+                      <div class="slot-item__name">Diff / 变更对比</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-diff" title="鸿蒙原生：#hm-ic-ide-diff（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-vcs-diff" title="PC/Mac：#nu-vcs-diff（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-vcs-diff"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="生成组件补丁、应用 Patch（严禁用 home 房子图标）">
+                      <div class="slot-item__name">补丁 / 生成补丁</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-diff" title="鸿蒙原生：#hm-ic-ide-diff（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-diff"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-vcs-patch" title="PC/Mac：#nu-vcs-patch（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-vcs-patch"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <div class="slot-group">
+                <div class="slot-group__title">AI 对话流与消息操作栏</div>
+                <div class="slot-grid">
+                  
+                    <div class="slot-item" title="Deep Thinking 折叠头（严禁使用螺旋 Logo）、树节点展开">
+                      <div class="slot-item__name">折叠箭头（Thinking/树）</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-arrow" title="鸿蒙原生：#hm-ic-ide-arrow（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-arrow"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-chevrondown" title="PC/Mac：#nu-general-chevrondown（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-chevrondown"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="New Conversation、输入框左侧 + 按钮">
+                      <div class="slot-item__name">新建会话 / 添加上下文</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-add" title="鸿蒙原生：#hm-ic-ide-add（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-add"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-add" title="PC/Mac：#nu-general-add（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-add"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="Composer 右下角发送按钮">
+                      <div class="slot-item__name">发送消息</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-send" title="鸿蒙原生：#hm-ic-ide-send（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-send"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-send" title="PC/Mac：#hm-ic-ide-send（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-send"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="Composer 麦克风语音入口">
+                      <div class="slot-item__name">语音输入</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-mic" title="鸿蒙原生：#hm-ic-ide-mic（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-mic"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-mic" title="PC/Mac：#hm-ic-ide-mic（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-mic"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="消息底部复制、代码块复制（严禁用 add/plus 图标）">
+                      <div class="slot-item__name">复制回答 / 代码</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-copy" title="鸿蒙原生：#hm-ic-ide-copy（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-copy"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-copy" title="PC/Mac：#nu-general-copy（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-copy"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="重新生成、错误态重试">
+                      <div class="slot-item__name">重新生成 / 重试</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-refresh" title="鸿蒙原生：#hm-ic-ide-refresh（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-refresh"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-refresh" title="PC/Mac：#nu-general-refresh（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-refresh"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="AI 回答质量反馈">
+                      <div class="slot-item__name">点赞反馈</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-点赞" title="鸿蒙原生：#hm-ic-ide-点赞（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-点赞"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-点赞" title="PC/Mac：#hm-ic-ide-点赞（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-点赞"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="原地编辑上一条用户提问">
+                      <div class="slot-item__name">编辑消息</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-edit" title="鸿蒙原生：#hm-ic-ide-edit（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-edit"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-edit" title="PC/Mac：#nu-general-edit（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-edit"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="删除会话、清理冗余">
+                      <div class="slot-item__name">删除 / 清理</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-delete" title="鸿蒙原生：#hm-ic-ide-delete（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-delete"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-delete" title="PC/Mac：#nu-general-delete（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-delete"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="会话行悬浮更多、卡片溢出菜单">
+                      <div class="slot-item__name">更多操作</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-more" title="鸿蒙原生：#hm-ic-ide-more（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-more"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-morehorizontal" title="PC/Mac：#nu-general-morehorizontal（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-morehorizontal"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="右抽屉关闭、页签关闭">
+                      <div class="slot-item__name">关闭面板 / 弹窗</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-project-close" title="鸿蒙原生：#hm-ic-ide-project-close（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-project-close"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-close" title="PC/Mac：#nu-general-close（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-close"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <div class="slot-group">
+                <div class="slot-group__title">状态反馈与统计</div>
+                <div class="slot-grid">
+                  
+                    <div class="slot-item" title="任务完成、验证通过、采纳">
+                      <div class="slot-item__name">已完成 / 通过</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-ok" title="鸿蒙原生：#hm-ic-ide-ok（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-ok"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-actions-checked" title="PC/Mac：#nu-general-actions-checked（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-actions-checked"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="告警横幅、异常会话行">
+                      <div class="slot-item__name">警告 / 异常提示</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-warning" title="鸿蒙原生：#hm-ic-ide-warning（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-warning"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-nodes-warningintroduction" title="PC/Mac：#nu-nodes-warningintroduction（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-nodes-warningintroduction"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="报错卡片、执行失败">
+                      <div class="slot-item__name">失败 / 错误</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-ic-ide-fail" title="鸿蒙原生：#hm-ic-ide-fail（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-ic-ide-fail"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-nodes-errorintroduction" title="PC/Mac：#nu-nodes-errorintroduction（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-nodes-errorintroduction"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="slot-item" title="15:30 耗时与时间戳（严禁混用 Token 环）">
+                      <div class="slot-item__name">耗时 / 时间戳</div>
+                      <div class="slot-item__pair">
+                        <button type="button" class="slot-chip" data-copy-icon="hm-调优-ic-ide-time" title="鸿蒙原生：#hm-调优-ic-ide-time（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#hm-调优-ic-ide-time"/></svg>
+                          <span>HM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-copy-icon="nu-general-tool-windows-toolwindowclock" title="PC/Mac：#nu-general-tool-windows-toolwindowclock（点击复制）">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./design-system/icons/sprite.svg#nu-general-tool-windows-toolwindowclock"/></svg>
+                          <span>PC</span>
+                        </button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+          </div>
+        </div>
         <div class="card">
           <div class="icon-toolbar">
             <div class="icon-toolbar-left" role="group" aria-label="图标系统筛选">
@@ -4899,6 +5508,31 @@ node design-system/scripts/verify-fidelity.js &lt;你的页面路径.html&gt;
 5. **Session 唯一性与筛选器**：全列表仅允许存在 **1 个**未开始的空对话且永远置顶；类型筛选器支持 `全部 / 待办 / 运行中 / 已完成`（筛选态隐藏按天时间印记）；卡片悬浮外露「停止生成」，`...` 菜单收「重命名 / 取消收藏 / 归档 / 停止并删除」。
 6. **模型下拉、提示词库、迁移与登录空态**：模型下拉分「搜索(吸顶) / 列表(最多 5 条滚动) / 添加(吸顶)」，收藏模型后收藏在上；提示词库最多收藏 **3 个**（满额置灰提示）；未登录时 AI 设置子项可点但仅显登录链接；首次登录需勾选隐私条款，930 集成版安装结果弹窗 **5s 自动消失**；AI 卡片响应式最小宽：单行 `1062px` / 双行 `564px` / 三行 `496px`。
 7. **Subagent 渐变形象规范（`方案一：渐变风格 1–8`）**：优先采用立体渐变几何形象（`.de-subagent-avatar` / `#sa-grad-1..8`，浅/深双底自适应），按角色固定映射：01 琥珀三瓣（协调）、02 粉红星芒（设计/视觉）、03 青绿三角（检索）、04 蓝紫倒三角（架构）、05 珊瑚 S 曲线（构建）、06 翠绿四叶环（测试）、07 天蓝四角星（审阅）、08 紫罗兰光束（调优），替代无辨识度的纯色圆点。
+
+
+---
+
+## 十一、图标槽位映射与防错红线（`icons/semantic-map.json` · MUST FOLLOW）
+
+还原 DevEco IDE 或 AI Agent 界面时，**严禁按英文词根在 1007 个 `manifest.json` 原始 ID 中盲猜**。必须优先查 [`design-system/icons/semantic-map.json`](icons/semantic-map.json) 或下表按 **UI 槽位** 精准取用：
+
+| 槽位分组 | UI 位置 / 语义 | 鸿蒙原生 (`harmony`) | PC / Mac (`pc-mac`) | 禁止误用提示 |
+| :--- | :--- | :--- | :--- | :--- |
+| 顶栏工具 | 运行 / 调试 / 停止 | `hm-工具栏-ic-ide-play` / `hm-工具栏-ic-ide-debug` / `hm-工具栏-stop` | `nu-general-actions-playback` / `nu-toolwindow-debug` / `nu-run-stop` | 勿用普通箭头替代 Run |
+| 顶栏工具 | 构建 / 搜索 / 设置 / 分支 | `hm-工具栏-ic-ide-build` / `hm-工具栏-ic-ide-search` / `hm-工具栏-ic-ide-set` / `hm-工具栏-ic-ide-git` | `nu-toolwindow-build` / `nu-general-search` / `nu-general-settings` / `nu-vcs-branch` | 设置必用齿轮 |
+| 左侧边栏 | AI 入口 / 文件树 / Git / 终端 | `hm-工具栏-ic-ide-chat` / `hm-工具栏-ic-ide-folder` / `hm-工具栏-ic-ide-git` / `hm-工具栏-ic-ide-terminal` | `nu-general-tool-windows-aiassistanttoolwindow` / `nu-toolwindow-project` / `nu-toolwindow-vcs` / `nu-toolwindow-terminal` | 保持单栏风格一致 |
+| 左侧边栏 | Models / MCP &amp; Skills / 历史 | `hm-ic-ide-ai填充` / `hm-ic-ide-skill` / `hm-ic-ide-history` | `nu-toolwindow-spark` / `nu-nodes-plugin` / `nu-general-history` | **严禁用 `nu-nodes-homefolder`（房子）充当 MCP/Skills** |
+| 文件类型 | `.ets` / `.md` / `.ts` / `.json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `hm-文件类型-树结构-json` | `hm-文件类型-树结构-arkts` / `nu-filetypes-markdown` / `nu-filetypes-javascript` / `nu-filetypes-json` | **同页同后缀必须唯一，严禁用 `sa-grad-*` 充当文件图标** |
+| 代码变更 | Diff / 生成补丁 | `hm-ic-ide-diff` | `nu-vcs-diff` / `nu-vcs-patch` | **补丁按钮严禁用房子图标** |
+| 对话操作 | 复制 / 重试 / 发送 / 语音 / 新建 | `hm-ic-ide-copy` / `hm-ic-ide-refresh` / `hm-ic-ide-send` / `hm-ic-ide-mic` / `hm-ic-ide-add` | `nu-general-copy` / `nu-general-refresh` / `hm-ic-ide-send` / `hm-ic-ide-mic` / `nu-general-add` | **复制必用双纸 Copy，严禁用 `add`/`plus`** |
+| 状态与时间 | 完成 / 警告 / 失败 / 耗时 | `hm-ic-ide-ok` / `hm-ic-ide-warning` / `hm-ic-ide-fail` / `hm-调优-ic-ide-time` | `nu-general-actions-checked` / `nu-nodes-warningintroduction` / `nu-nodes-errorintroduction` / `nu-general-tool-windows-toolwindowclock` | 耗时用时钟，勿混用 Token 进度环 |
+| 多智能体 | Subagent 角色与子任务 | `sa-grad-1` ~ `sa-grad-8` | `sa-grad-1` ~ `sa-grad-8` | **严禁外溢到普通文件芯片或非 Subagent 按钮** |
+
+**图标防错 4 条硬红线（已接入 `verify-fidelity.js` 自动拦截）**：
+1. `sa-grad-1..8` 仅允许用于 Subagent 角色菜单、子任务监控卡与编排条，禁止贴在 `.md`/`.ts`/`.json` 文件芯片旁；
+2. 同一页面内相同扩展名文件（如多个 `.md` 页签）必须使用同一个图标 ID，禁止同后缀混色；
+3. `nu-nodes-homefolder`（小房子）禁止出现在 `MCP`、`Skills`、`补丁`、`Patch`、`插件` 等非首页/非用户目录按钮中；
+4. 「复制」按钮禁止使用 `add`/`plus` 类图标，必须使用 `hm-ic-ide-copy` 或 `nu-general-copy`。
 </pre>
         </article>
       </section>
@@ -4968,6 +5602,15 @@ node design-system/scripts/verify-fidelity.js &lt;你的页面路径.html&gt;
       if (el && navigator.clipboard) {
         navigator.clipboard.writeText(el.textContent || "");
         showToast("已复制到剪贴板");
+      }
+    });
+  });
+  document.querySelectorAll("[data-copy-icon]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-copy-icon") || "";
+      if (id && navigator.clipboard) {
+        navigator.clipboard.writeText('<svg class="de-svg-icon"><use href="./design-system/icons/sprite.svg#' + id + '"/></svg>');
+        showToast("已复制 #" + id);
       }
     });
   });
