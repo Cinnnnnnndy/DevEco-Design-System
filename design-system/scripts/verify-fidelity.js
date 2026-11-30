@@ -220,6 +220,10 @@ if (fs.existsSync(compCssPath)) {
     if (/\.de-svg-icon\s*\{/.test(blk) && /color\s*:\s*var\(--icon\)/.test(blk)) {
       errors.push(`[tokens/components.css] .de-svg-icon 禁止写死 color: var(--icon)，必须使用 color: inherit 以保留反色按钮继承`);
     }
+    if (/border-left\s*:\s*[3-9]px\s+solid/i.test(blk)) {
+      const sel = (blk.split("{")[0] || "").trim().split("\n").pop();
+      errors.push(`[tokens/components.css] ${sel} 使用了左粗彩条（border-left: >=3px），不符合 DevEco 规范，请改为均匀圆角 + 1px 细边框 + 语义图标`);
+    }
   }
 }
 
